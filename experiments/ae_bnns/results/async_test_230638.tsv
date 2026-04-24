@@ -1,0 +1,6 @@
+tag	schedule	iters	cycle_p50	Hz	note
+PARALLEL_baseline	parallel	30	334.1	2.99	barrier-per-iter
+ASYNC_n60	async	60	25022.3	2.40	per-iter-delta-p50=404.83
+ASYNC_n100	async	100	41901.4	2.39	per-iter-delta-p50=418.03
+ASYNC_STAGGER_n60	async	60	24226.3	2.48	per-iter-delta-p50=420.53
+ASYNC_STAGGER_n100	async	100	40862.2	2.45	per-iter-delta-p50=438.37

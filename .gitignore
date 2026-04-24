@@ -1,0 +1,7 @@
+experiments/*/outputs/
+experiments/*/results/*.jsonl
+experiments/*/results/*.json.gz
+experiments/*/results/pipeline_*.log
+experiments/*/results/full_sweep_*.log
+experiments/*/results/focused_sweep_*.log
+experiments/ae_direct/weights/

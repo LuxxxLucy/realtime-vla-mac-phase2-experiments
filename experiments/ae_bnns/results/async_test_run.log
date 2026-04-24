@@ -1,0 +1,148 @@
+
+==========================================
+[PARALLEL_baseline] V=ane  L=tp (n=191)  schedule=parallel  iters=30  extra=
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 62.953205108642578°C
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 7358 ms
+[pipeline.v] n=30  p50=37.86  min=36.94  max=40.64  mean=38.09  ms
+[pipeline.l] n=30  p50=222.24  min=214.47  max=303.49  mean=228.92  ms
+[pipeline.ae] n=30  p50=263.78  min=260.82  max=305.39  mean=269.34  ms
+[pipeline.seq_total] n=30  p50=528.02  min=517.03  max=603.33  mean=536.35  ms
+[pipeline] schedule=parallel
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_PARALLEL_baseline_231041.jsonl
+[concurrent.v] n=30  p50=38.66  min=38.09  max=39.04  mean=38.61  ms
+[concurrent.l] n=30  p50=330.24  min=252.87  max=374.97  mean=321.75  ms
+[concurrent.ae] n=30  p50=332.56  min=311.41  max=380.41  mean=335.45  ms
+[pipeline.concurrent_cycle] n=30  p50=334.12  min=320.31  max=380.43  mean=340.92  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 263.8 ms  (Hz=3.79)
+[pipeline] measured concurrent p50       = 334.1 ms  (Hz=2.99)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_PARALLEL_baseline_231041.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_PARALLEL_baseline_231041.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_PARALLEL_baseline_231041.jsonl
+PARALLEL_baseline	parallel	30	334.1	2.99	barrier-per-iter
+
+==========================================
+[ASYNC_n60] V=ane  L=tp (n=191)  schedule=async  iters=60  extra=
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 66.493209838867188°C
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 3688 ms
+[pipeline.v] n=60  p50=36.97  min=36.72  max=39.53  mean=37.26  ms
+[pipeline.l] n=60  p50=220.19  min=208.58  max=294.56  mean=228.80  ms
+[pipeline.ae] n=60  p50=274.45  min=267.56  max=303.94  mean=279.09  ms
+[pipeline.seq_total] n=60  p50=541.06  min=516.14  max=602.02  mean=545.15  ms
+[pipeline] schedule=async
+[async] 60 iters in 25022.3 ms — amortized cycle = 417.04 ms / 2.40 Hz
+[async] per-iter throughput cycle (AE end deltas): p50 will reflect steady state
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_ASYNC_n60_231524.jsonl
+[concurrent.v] n=60  p50=42.07  min=37.16  max=49.78  mean=42.06  ms
+[concurrent.l] n=60  p50=280.02  min=220.93  max=1521.40  mean=312.04  ms
+[concurrent.ae] n=60  p50=399.88  min=291.00  max=458.41  mean=383.94  ms
+[pipeline.concurrent_cycle] n=60  p50=404.83  min=291.00  max=1502.25  mean=417.03  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 274.4 ms  (Hz=3.64)
+[pipeline] measured concurrent p50       = 404.8 ms  (Hz=2.47)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_ASYNC_n60_231524.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_ASYNC_n60_231524.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_ASYNC_n60_231524.jsonl
+ASYNC_n60	async	60	25022.3	2.40	per-iter-delta-p50=404.83
+
+==========================================
+[ASYNC_n100] V=ane  L=tp (n=191)  schedule=async  iters=100  extra=
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 61.807285308837891°C
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 4890 ms
+[pipeline.v] n=100  p50=37.50  min=36.76  max=41.03  mean=37.63  ms
+[pipeline.l] n=100  p50=227.34  min=209.98  max=319.34  mean=239.66  ms
+[pipeline.ae] n=100  p50=277.83  min=263.78  max=307.00  mean=280.61  ms
+[pipeline.seq_total] n=100  p50=552.47  min=524.12  max=642.33  mean=557.90  ms
+[pipeline] schedule=async
+[async] 100 iters in 41901.4 ms — amortized cycle = 419.01 ms / 2.39 Hz
+[async] per-iter throughput cycle (AE end deltas): p50 will reflect steady state
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_ASYNC_n100_232034.jsonl
+[concurrent.v] n=100  p50=45.68  min=37.54  max=61.03  mean=42.96  ms
+[concurrent.l] n=100  p50=293.59  min=233.37  max=1526.05  mean=321.83  ms
+[concurrent.ae] n=100  p50=415.40  min=269.30  max=499.23  mean=387.70  ms
+[pipeline.concurrent_cycle] n=100  p50=418.03  min=269.31  max=1611.83  mean=419.00  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 277.8 ms  (Hz=3.60)
+[pipeline] measured concurrent p50       = 418.0 ms  (Hz=2.39)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_ASYNC_n100_232034.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_ASYNC_n100_232034.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_ASYNC_n100_232034.jsonl
+ASYNC_n100	async	100	41901.4	2.39	per-iter-delta-p50=418.03
+
+==========================================
+[ASYNC_STAGGER_n60] V=ane  L=tp (n=191)  schedule=async  iters=60  extra=--async-v-stagger
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 62.303989410400391°C
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 4159 ms
+[pipeline.v] n=60  p50=37.04  min=36.72  max=38.85  mean=37.28  ms
+[pipeline.l] n=60  p50=243.64  min=210.61  max=348.67  mean=249.83  ms
+[pipeline.ae] n=60  p50=278.05  min=263.73  max=322.12  mean=282.28  ms
+[pipeline.seq_total] n=60  p50=563.57  min=522.07  max=661.09  mean=569.39  ms
+[pipeline] schedule=async
+[async-stagger] V_dur~37.0, L_dur~243.6 → V_t fires at L_{t-1}_start + 206.6 ms
+[async] 60 iters in 24226.3 ms — amortized cycle = 403.77 ms / 2.48 Hz
+[async] per-iter throughput cycle (AE end deltas): p50 will reflect steady state
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_ASYNC_STAGGER_n60_232626.jsonl
+[concurrent.v] n=60  p50=43.91  min=37.46  max=52.14  mean=44.28  ms
+[concurrent.l] n=60  p50=312.86  min=261.17  max=403.54  mean=307.62  ms
+[concurrent.ae] n=60  p50=420.53  min=301.09  max=526.32  mean=402.15  ms
+[pipeline.concurrent_cycle] n=60  p50=420.53  min=301.09  max=526.32  mean=403.76  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 278.0 ms  (Hz=3.60)
+[pipeline] measured concurrent p50       = 420.5 ms  (Hz=2.38)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_ASYNC_STAGGER_n60_232626.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_ASYNC_STAGGER_n60_232626.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_ASYNC_STAGGER_n60_232626.jsonl
+ASYNC_STAGGER_n60	async	60	24226.3	2.48	per-iter-delta-p50=420.53
+
+==========================================
+[ASYNC_STAGGER_n100] V=ane  L=tp (n=191)  schedule=async  iters=100  extra=--async-v-stagger
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 65.006851196289062°C
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 4392 ms
+[pipeline.v] n=100  p50=37.27  min=36.72  max=38.94  mean=37.40  ms
+[pipeline.l] n=100  p50=242.23  min=208.49  max=320.40  mean=249.38  ms
+[pipeline.ae] n=100  p50=282.61  min=264.63  max=598.02  mean=288.01  ms
+[pipeline.seq_total] n=100  p50=567.91  min=522.12  max=876.05  mean=574.80  ms
+[pipeline] schedule=async
+[async-stagger] V_dur~37.3, L_dur~242.2 → V_t fires at L_{t-1}_start + 205.0 ms
+[async] 100 iters in 40862.2 ms — amortized cycle = 408.62 ms / 2.45 Hz
+[async] per-iter throughput cycle (AE end deltas): p50 will reflect steady state
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_ASYNC_STAGGER_n100_233138.jsonl
+[concurrent.v] n=100  p50=46.98  min=38.13  max=62.20  mean=47.39  ms
+[concurrent.l] n=100  p50=329.67  min=266.21  max=379.92  mean=320.27  ms
+[concurrent.ae] n=100  p50=438.37  min=268.22  max=551.03  mean=408.19  ms
+[pipeline.concurrent_cycle] n=100  p50=438.37  min=268.22  max=551.03  mean=408.61  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 282.6 ms  (Hz=3.54)
+[pipeline] measured concurrent p50       = 438.4 ms  (Hz=2.28)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_ASYNC_STAGGER_n100_233138.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_ASYNC_STAGGER_n100_233138.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_ASYNC_STAGGER_n100_233138.jsonl
+ASYNC_STAGGER_n100	async	100	40862.2	2.45	per-iter-delta-p50=438.37
+
+Done. Results: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/async_test_230638.tsv
+tag                 schedule  iters  cycle_p50  Hz    note
+PARALLEL_baseline   parallel  30     334.1      2.99  barrier-per-iter
+ASYNC_n60           async     60     25022.3    2.40  per-iter-delta-p50=404.83
+ASYNC_n100          async     100    41901.4    2.39  per-iter-delta-p50=418.03
+ASYNC_STAGGER_n60   async     60     24226.3    2.48  per-iter-delta-p50=420.53
+ASYNC_STAGGER_n100  async     100    40862.2    2.45  per-iter-delta-p50=438.37

@@ -1,0 +1,11 @@
+tag	v	l	n_ane	schedule	v_p50	l_p50	ae_p50	cycle_p50	Hz
+REPEAT_vane_tp191_par	ane	tp	191	parallel	38.33	302.48	314.86	321.0	3.12
+vgpu_lane_vae	gpu	ane	0	vae_chained	100.26	302.11	284.10	386.6	2.59
+vgpu_tp191_vae	gpu	tp	191	vae_chained	243.31	222.59	249.29	493.7	2.03
+vgpu_tp260_chn	gpu	tp	260	chained	82.92	260.77	322.49	343.7	2.91
+vgpu_tp260_vae	gpu	tp	260	vae_chained	124.08	263.87	290.86	420.8	2.38
+vane_lane_chn	ane	ane	0	chained	36.93	299.93	337.00	337.0	2.97
+vane_lane_vae	ane	ane	0	vae_chained	56.03	340.30	332.77	388.8	2.57
+vane_tp191_chn	ane	tp	191	chained	37.56	290.82	343.89	345.1	2.90
+vane_tp260_chn	ane	tp	260	chained	37.46	275.47	377.26	377.3	2.65
+vane_tp260_vae	ane	tp	260	vae_chained	41.09	313.38	352.63	393.5	2.54

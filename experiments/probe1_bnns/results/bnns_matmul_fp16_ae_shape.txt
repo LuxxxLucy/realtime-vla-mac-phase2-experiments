@@ -1,0 +1,75 @@
+# BNNSMatMul fp16 wide-M sweep at AE's TRUE shapes
+# (supersedes bnns_matmul_fp16_wide.txt — that sweep used K=1152 N=6912
+#  which matches neither Gemma-300M, V, nor L; likely a transcription error)
+#
+# AE config verified from lerobot/pi0_base config.json + safetensors:
+#   num_hidden_layers = 18  (not 14)
+#   hidden            = 1024
+#   intermediate      = 4096
+#   n_head            = 8, n_kv_head = 1, head_dim = 256
+# Per-layer projections:
+#   q_proj     K=1024 N=2048   (8 heads × 256)
+#   k/v_proj   K=1024 N=256    (1 KV head × 256)
+#   o_proj     K=2048 N=1024
+#   gate/up_proj K=1024 N=4096
+#   down_proj  K=4096 N=1024
+#
+# Gate: ≥ 1500 GFLOP/s for a direct-Accelerate AE-CPU path.
+
+## AE MLP gate/up  K=1024  N=4096
+M      fusion candidate                                    GFLOP/s (p50)
+51     1 suffix pass (1 layer, 1 Euler step)                       999.6
+102    2 suffix passes                                            1328.6
+204    4 suffix passes                                            1577.2
+510    10 Euler × 51 (fused across Euler steps, 1 layer)         1730.7
+714    14 suffix passes                                           1720.1
+918    18 layers × 51 (fused across layers, 1 Euler step)        1687.3
+1020   20 suffix passes                                           1768.9
+1836   36 suffix passes                                           1753.4
+
+## AE MLP down  K=4096  N=1024
+M      GFLOP/s (p50)
+51     1240.1
+102    1339.0
+204    1617.5
+510    1767.8
+714    1722.6
+918    1762.2
+1020   1773.0
+1836   1726.2
+
+## AE attention q_proj  K=1024  N=2048
+M      GFLOP/s (p50)
+51     1398.1
+510    1826.7
+714    1765.8
+918    1698.4
+
+## AE attention o_proj  K=2048  N=1024
+M      GFLOP/s (p50)
+51     1475.2
+510    1886.3
+714    1853.2
+918    1887.4
+
+## Revised AE-CPU compute ceiling
+
+Total AE compute (18 layers × 10 Euler × per-layer):
+  projections q/k/v/o : 2·51·(1024·2048 + 1024·256·2 + 2048·1024)
+                      = 482 MFLOP / layer / step
+  MLP up+gate+down    : 3 × 2·51·1024·4096
+                      = 1284 MFLOP / layer / step
+  attention           : ≈ 110 MFLOP / layer / step
+  → ≈ 1.88 GFLOP / layer / step
+  → 18 × 10 × 1.88 ≈ 338 GFLOP total
+
+At 1.73 TFLOPS sustained (fused-M on AE shapes):
+  338 / 1730  = 195 ms compute-only ceiling
+
+Realistic standalone target with RMSNorm / softmax / GELU / fp32 Euler
+accumulator overhead: ~230 ms. CoreML-CPU AE today: 255 ms.
+
+→ AE-CPU BNNS headroom: ~5-25 ms (not ~100 ms).
+→ L2 is reopened but the cycle-time ROI is much tighter than Probe 8's
+  earlier reading (132 ms) claimed. Decision: re-evaluate after L1
+  Conv2d-k1 BC1S lands and L-ANE drops below AE-CPU.

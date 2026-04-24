@@ -1,0 +1,9 @@
+=== 1. phase1-baseline      V=gpu L=ane(shipped) AE=cpu parallel ===
+unknown flag: 5
+
+=== 2. V-ANE-shipped         V=ane L=ane(shipped) AE=cpu parallel ===
+unknown flag: 5
+
+=== 3. V-ANE-shipped-chained V=ane L=ane(shipped) AE=cpu chained ===
+unknown flag: 5
+

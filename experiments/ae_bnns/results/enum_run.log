@@ -1,0 +1,273 @@
+results -> /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/enum_summary_221853.tsv
+
+==========================================
+[REPEAT_vane_tp191_par] V=ane  L=tp (n_ane=191)  schedule=parallel
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 51.966854095458984°C
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 7246 ms
+[pipeline.v] n=30  p50=36.95  min=36.62  max=40.99  mean=37.25  ms
+[pipeline.l] n=30  p50=243.29  min=202.09  max=322.86  mean=246.27  ms
+[pipeline.ae] n=30  p50=263.37  min=248.27  max=324.46  mean=265.23  ms
+[pipeline.seq_total] n=30  p50=545.94  min=495.33  max=656.64  mean=548.75  ms
+[pipeline] schedule=parallel
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_REPEAT_vane_tp191_par_222257.jsonl
+[concurrent.v] n=30  p50=38.33  min=37.88  max=40.09  mean=38.52  ms
+[concurrent.l] n=30  p50=302.48  min=249.67  max=358.54  mean=303.01  ms
+[concurrent.ae] n=30  p50=314.86  min=294.44  max=345.05  mean=318.22  ms
+[pipeline.concurrent_cycle] n=30  p50=320.96  min=305.82  max=358.56  mean=323.39  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 263.4 ms  (Hz=3.80)
+[pipeline] measured concurrent p50       = 321.0 ms  (Hz=3.12)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_REPEAT_vane_tp191_par_222257.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_REPEAT_vane_tp191_par_222257.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_REPEAT_vane_tp191_par_222257.jsonl
+REPEAT_vane_tp191_par	ane	tp	191	parallel	38.33	302.48	314.86	321.0	3.12
+
+==========================================
+[vgpu_lane_vae] V=gpu  L=ane (n_ane=0)  schedule=vae_chained
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 52.341831207275391°C
+[pipeline] V=gpu  L=ane  AE=cpu
+[pipeline] preloaded in 2488 ms
+[pipeline.v] n=30  p50=95.99  min=90.06  max=109.10  mean=96.55  ms
+[pipeline.l] n=30  p50=300.60  min=299.47  max=303.49  mean=300.67  ms
+[pipeline.ae] n=30  p50=281.01  min=255.01  max=315.93  mean=280.59  ms
+[pipeline.seq_total] n=30  p50=678.74  min=648.29  max=716.94  mean=677.80  ms
+[pipeline] schedule=vae_chained
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vgpu_lane_vae_222739.jsonl
+[concurrent.v] n=30  p50=100.26  min=91.51  max=122.03  mean=100.57  ms
+[concurrent.l] n=30  p50=302.11  min=298.73  max=306.49  mean=302.23  ms
+[concurrent.ae] n=30  p50=284.10  min=275.61  max=327.66  mean=290.81  ms
+[pipeline.concurrent_cycle] n=30  p50=386.56  min=374.46  max=429.09  mean=391.40  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 300.6 ms  (Hz=3.33)
+[pipeline] measured concurrent p50       = 386.6 ms  (Hz=2.59)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_vgpu_lane_vae_222739.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_vgpu_lane_vae_222739.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vgpu_lane_vae_222739.jsonl
+vgpu_lane_vae	gpu	ane	0	vae_chained	100.26	302.11	284.10	386.6	2.59
+
+==========================================
+[vgpu_tp191_vae] V=gpu  L=tp (n_ane=191)  schedule=vae_chained
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 48.986427307128906°C
+[pipeline] V=gpu  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 5144 ms
+[pipeline.v] n=30  p50=93.50  min=81.86  max=104.23  mean=94.71  ms
+[pipeline.l] n=30  p50=196.87  min=195.38  max=202.63  mean=197.26  ms
+[pipeline.ae] n=30  p50=248.82  min=245.41  max=266.94  mean=252.08  ms
+[pipeline.seq_total] n=30  p50=542.80  min=531.38  max=562.82  mean=544.05  ms
+[pipeline] schedule=vae_chained
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vgpu_tp191_vae_223221.jsonl
+[concurrent.v] n=30  p50=243.31  min=233.49  max=258.41  mean=243.04  ms
+[concurrent.l] n=30  p50=222.59  min=210.86  max=238.56  mean=220.84  ms
+[concurrent.ae] n=30  p50=249.29  min=245.99  max=263.81  mean=251.04  ms
+[pipeline.concurrent_cycle] n=30  p50=493.68  min=481.00  max=510.19  mean=494.10  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 248.8 ms  (Hz=4.02)
+[pipeline] measured concurrent p50       = 493.7 ms  (Hz=2.03)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_vgpu_tp191_vae_223221.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_vgpu_tp191_vae_223221.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vgpu_tp191_vae_223221.jsonl
+vgpu_tp191_vae	gpu	tp	191	vae_chained	243.31	222.59	249.29	493.7	2.03
+
+==========================================
+[vgpu_tp260_chn] V=gpu  L=tp (n_ane=260)  schedule=chained
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 52.938838958740234°C
+[pipeline] V=gpu  L=tp  AE=cpu
+[pipeline] TP split: nAne=260 nGpu=44
+[pipeline] preloaded in 7301 ms
+[pipeline.v] n=30  p50=94.59  min=89.15  max=104.25  mean=94.97  ms
+[pipeline.l] n=30  p50=262.56  min=261.19  max=267.09  mean=262.78  ms
+[pipeline.ae] n=30  p50=261.58  min=246.78  max=312.77  mean=265.03  ms
+[pipeline.seq_total] n=30  p50=620.64  min=600.97  max=670.57  mean=622.78  ms
+[pipeline] schedule=chained
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vgpu_tp260_chn_223707.jsonl
+[concurrent.v] n=30  p50=82.92  min=82.04  max=93.03  mean=83.87  ms
+[concurrent.l] n=30  p50=260.77  min=258.97  max=267.64  mean=261.72  ms
+[concurrent.ae] n=30  p50=322.49  min=308.74  max=364.65  mean=326.66  ms
+[pipeline.concurrent_cycle] n=30  p50=343.69  min=341.52  max=364.69  mean=346.47  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 262.6 ms  (Hz=3.81)
+[pipeline] measured concurrent p50       = 343.7 ms  (Hz=2.91)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_vgpu_tp260_chn_223707.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_vgpu_tp260_chn_223707.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vgpu_tp260_chn_223707.jsonl
+vgpu_tp260_chn	gpu	tp	260	chained	82.92	260.77	322.49	343.7	2.91
+
+==========================================
+[vgpu_tp260_vae] V=gpu  L=tp (n_ane=260)  schedule=vae_chained
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 53.758880615234375°C
+[pipeline] V=gpu  L=tp  AE=cpu
+[pipeline] TP split: nAne=260 nGpu=44
+[pipeline] preloaded in 4398 ms
+[pipeline.v] n=30  p50=96.09  min=88.65  max=115.31  mean=96.69  ms
+[pipeline.l] n=30  p50=265.03  min=262.22  max=268.78  mean=264.97  ms
+[pipeline.ae] n=30  p50=268.18  min=252.07  max=333.16  mean=276.64  ms
+[pipeline.seq_total] n=30  p50=629.95  min=604.35  max=694.70  mean=638.30  ms
+[pipeline] schedule=vae_chained
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vgpu_tp260_vae_224153.jsonl
+[concurrent.v] n=30  p50=124.08  min=116.36  max=148.21  mean=126.86  ms
+[concurrent.l] n=30  p50=263.87  min=261.18  max=272.36  mean=264.47  ms
+[concurrent.ae] n=30  p50=290.86  min=278.88  max=324.61  mean=293.59  ms
+[pipeline.concurrent_cycle] n=30  p50=420.84  min=403.70  max=447.14  mean=420.47  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 268.2 ms  (Hz=3.73)
+[pipeline] measured concurrent p50       = 420.8 ms  (Hz=2.38)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_vgpu_tp260_vae_224153.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_vgpu_tp260_vae_224153.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vgpu_tp260_vae_224153.jsonl
+vgpu_tp260_vae	gpu	tp	260	vae_chained	124.08	263.87	290.86	420.8	2.38
+
+==========================================
+[vane_lane_chn] V=ane  L=ane (n_ane=0)  schedule=chained
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 52.031070709228516°C
+[pipeline] V=ane  L=ane  AE=cpu
+[pipeline] preloaded in 1700 ms
+[pipeline.v] n=30  p50=38.80  min=36.54  max=42.76  mean=38.86  ms
+[pipeline.l] n=30  p50=301.09  min=299.67  max=304.15  mean=301.44  ms
+[pipeline.ae] n=30  p50=297.73  min=251.94  max=341.51  mean=298.99  ms
+[pipeline.seq_total] n=30  p50=639.02  min=589.73  max=683.58  mean=639.29  ms
+[pipeline] schedule=chained
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vane_lane_chn_224639.jsonl
+[concurrent.v] n=30  p50=36.93  min=36.46  max=38.59  mean=37.05  ms
+[concurrent.l] n=30  p50=299.93  min=298.21  max=306.77  mean=300.64  ms
+[concurrent.ae] n=30  p50=337.00  min=291.79  max=399.98  mean=331.76  ms
+[pipeline.concurrent_cycle] n=30  p50=337.02  min=334.77  max=400.03  mean=345.57  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 301.1 ms  (Hz=3.32)
+[pipeline] measured concurrent p50       = 337.0 ms  (Hz=2.97)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_vane_lane_chn_224639.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_vane_lane_chn_224639.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vane_lane_chn_224639.jsonl
+vane_lane_chn	ane	ane	0	chained	36.93	299.93	337.00	337.0	2.97
+
+==========================================
+[vane_lane_vae] V=ane  L=ane (n_ane=0)  schedule=vae_chained
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 50.739490509033203°C
+[pipeline] V=ane  L=ane  AE=cpu
+[pipeline] preloaded in 1042 ms
+[pipeline.v] n=30  p50=37.38  min=36.37  max=41.20  mean=38.30  ms
+[pipeline.l] n=30  p50=300.93  min=299.42  max=303.76  mean=300.99  ms
+[pipeline.ae] n=30  p50=306.94  min=271.21  max=333.74  mean=306.06  ms
+[pipeline.seq_total] n=30  p50=648.13  min=608.56  max=677.24  mean=645.35  ms
+[pipeline] schedule=vae_chained
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vane_lane_vae_225117.jsonl
+[concurrent.v] n=30  p50=56.03  min=53.02  max=61.76  mean=56.20  ms
+[concurrent.l] n=30  p50=340.30  min=335.02  max=363.59  mean=343.58  ms
+[concurrent.ae] n=30  p50=332.77  min=291.59  max=458.09  mean=341.72  ms
+[pipeline.concurrent_cycle] n=30  p50=388.76  min=346.40  max=512.56  mean=397.94  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 306.9 ms  (Hz=3.26)
+[pipeline] measured concurrent p50       = 388.8 ms  (Hz=2.57)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_vane_lane_vae_225117.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_vane_lane_vae_225117.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vane_lane_vae_225117.jsonl
+vane_lane_vae	ane	ane	0	vae_chained	56.03	340.30	332.77	388.8	2.57
+
+==========================================
+[vane_tp191_chn] V=ane  L=tp (n_ane=191)  schedule=chained
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 61.989322662353516°C
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 8006 ms
+[pipeline.v] n=30  p50=36.96  min=36.74  max=38.85  mean=37.14  ms
+[pipeline.l] n=30  p50=246.91  min=214.40  max=321.51  mean=255.46  ms
+[pipeline.ae] n=30  p50=279.47  min=272.32  max=324.06  mean=286.02  ms
+[pipeline.seq_total] n=30  p50=586.36  min=524.09  max=632.19  mean=578.62  ms
+[pipeline] schedule=chained
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vane_tp191_chn_225557.jsonl
+[concurrent.v] n=30  p50=37.56  min=36.90  max=38.21  mean=37.52  ms
+[concurrent.l] n=30  p50=290.82  min=236.04  max=325.20  mean=287.08  ms
+[concurrent.ae] n=30  p50=343.89  min=328.30  max=404.08  mean=350.33  ms
+[pipeline.concurrent_cycle] n=30  p50=345.12  min=328.34  max=404.10  mean=352.01  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 279.5 ms  (Hz=3.58)
+[pipeline] measured concurrent p50       = 345.1 ms  (Hz=2.90)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_vane_tp191_chn_225557.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_vane_tp191_chn_225557.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vane_tp191_chn_225557.jsonl
+vane_tp191_chn	ane	tp	191	chained	37.56	290.82	343.89	345.1	2.90
+
+==========================================
+[vane_tp260_chn] V=ane  L=tp (n_ane=260)  schedule=chained
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 66.951454162597656°C
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=260 nGpu=44
+[pipeline] preloaded in 7801 ms
+[pipeline.v] n=30  p50=37.37  min=36.73  max=43.48  mean=37.69  ms
+[pipeline.l] n=30  p50=264.64  min=259.24  max=273.72  mean=265.06  ms
+[pipeline.ae] n=30  p50=276.32  min=270.51  max=300.30  mean=279.87  ms
+[pipeline.seq_total] n=30  p50=580.69  min=567.24  max=613.54  mean=582.61  ms
+[pipeline] schedule=chained
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vane_tp260_chn_230043.jsonl
+[concurrent.v] n=30  p50=37.46  min=36.83  max=39.82  mean=37.50  ms
+[concurrent.l] n=30  p50=275.47  min=263.23  max=300.68  mean=276.98  ms
+[concurrent.ae] n=30  p50=377.26  min=339.96  max=408.31  mean=371.86  ms
+[pipeline.concurrent_cycle] n=30  p50=377.27  min=339.97  max=408.33  mean=371.88  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 276.3 ms  (Hz=3.62)
+[pipeline] measured concurrent p50       = 377.3 ms  (Hz=2.65)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_vane_tp260_chn_230043.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_vane_tp260_chn_230043.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vane_tp260_chn_230043.jsonl
+vane_tp260_chn	ane	tp	260	chained	37.46	275.47	377.26	377.3	2.65
+
+==========================================
+[vane_tp260_vae] V=ane  L=tp (n_ane=260)  schedule=vae_chained
+==========================================
+  cooling 240s, target ≤65°C...
+  CPU temp: 66.827560424804688°C
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=260 nGpu=44
+[pipeline] preloaded in 5133 ms
+[pipeline.v] n=30  p50=36.73  min=36.63  max=44.66  mean=37.18  ms
+[pipeline.l] n=30  p50=262.78  min=257.74  max=274.23  mean=263.31  ms
+[pipeline.ae] n=30  p50=291.99  min=265.33  max=334.32  mean=295.29  ms
+[pipeline.seq_total] n=30  p50=591.97  min=560.70  max=634.06  mean=595.78  ms
+[pipeline] schedule=vae_chained
+[pipeline] iter log written: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vane_tp260_vae_230529.jsonl
+[concurrent.v] n=30  p50=41.09  min=38.50  max=45.49  mean=41.08  ms
+[concurrent.l] n=30  p50=313.38  min=299.57  max=493.84  mean=320.37  ms
+[concurrent.ae] n=30  p50=352.63  min=325.74  max=606.43  mean=363.61  ms
+[pipeline.concurrent_cycle] n=30  p50=393.50  min=369.38  max=646.03  mean=404.71  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 292.0 ms  (Hz=3.42)
+[pipeline] measured concurrent p50       = 393.5 ms  (Hz=2.54)
+
+asmonitor stream:  /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/asmon_vane_tp260_vae_230529.jsonl
+pipeline output:   /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/pipeline_vane_tp260_vae_230529.log
+iter log:          /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/iter_vane_tp260_vae_230529.jsonl
+vane_tp260_vae	ane	tp	260	vae_chained	41.09	313.38	352.63	393.5	2.54
+
+==========================================
+Done in 2838s (47m18s)
+Results: /Users/lujialin/workspace/workspace-playground/projects/2026-04-realtime-vla-macbook/realtime-vla-mac-impl/experiments/ae_bnns/results/enum_summary_221853.tsv
+tag                    v    l    n_ane  schedule     v_p50   l_p50   ae_p50  cycle_p50  Hz
+REPEAT_vane_tp191_par  ane  tp   191    parallel     38.33   302.48  314.86  321.0      3.12
+vgpu_lane_vae          gpu  ane  0      vae_chained  100.26  302.11  284.10  386.6      2.59
+vgpu_tp191_vae         gpu  tp   191    vae_chained  243.31  222.59  249.29  493.7      2.03
+vgpu_tp260_chn         gpu  tp   260    chained      82.92   260.77  322.49  343.7      2.91
+vgpu_tp260_vae         gpu  tp   260    vae_chained  124.08  263.87  290.86  420.8      2.38
+vane_lane_chn          ane  ane  0      chained      36.93   299.93  337.00  337.0      2.97
+vane_lane_vae          ane  ane  0      vae_chained  56.03   340.30  332.77  388.8      2.57
+vane_tp191_chn         ane  tp   191    chained      37.56   290.82  343.89  345.1      2.90
+vane_tp260_chn         ane  tp   260    chained      37.46   275.47  377.26  377.3      2.65
+vane_tp260_vae         ane  tp   260    vae_chained  41.09   313.38  352.63  393.5      2.54

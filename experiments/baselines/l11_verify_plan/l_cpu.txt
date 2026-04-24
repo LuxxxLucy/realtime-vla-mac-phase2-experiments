@@ -1,0 +1,22 @@
+stage=l  compute-units=cpu  want=cpu  packages=18
+package                                total    ane    gpu    cpu    nil  other
+l_kv_blk00.mlpackage                     114      0      0     55     59      0
+l_kv_blk01.mlpackage                     114      0      0     55     59      0
+l_kv_blk02.mlpackage                     114      0      0     55     59      0
+l_kv_blk03.mlpackage                     114      0      0     55     59      0
+l_kv_blk04.mlpackage                     114      0      0     55     59      0
+l_kv_blk05.mlpackage                     114      0      0     55     59      0
+l_kv_blk06.mlpackage                     114      0      0     55     59      0
+l_kv_blk07.mlpackage                     114      0      0     55     59      0
+l_kv_blk08.mlpackage                     114      0      0     55     59      0
+l_kv_blk09.mlpackage                     114      0      0     55     59      0
+l_kv_blk10.mlpackage                     114      0      0     55     59      0
+l_kv_blk11.mlpackage                     114      0      0     55     59      0
+l_kv_blk12.mlpackage                     114      0      0     55     59      0
+l_kv_blk13.mlpackage                     114      0      0     55     59      0
+l_kv_blk14.mlpackage                     114      0      0     55     59      0
+l_kv_blk15.mlpackage                     114      0      0     55     59      0
+l_kv_blk16.mlpackage                     114      0      0     55     59      0
+l_kv_blk17.mlpackage                     114      0      0     55     59      0
+TOTAL                                   2052      0      0    990   1062      0
+[verify-plan] 100.00% of compute-bearing ops prefer cpu (990 of 990; 1062 nil-usage ops excluded) — OK

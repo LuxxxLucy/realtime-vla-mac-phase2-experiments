@@ -1,0 +1,125 @@
+=== 1. phase1-baseline      V=gpu L=ane(shipped) AE=cpu parallel ===
+[pipeline] V=gpu  L=ane  AE=cpu
+[pipeline] preloaded in 2587 ms
+[pipeline.v] n=15  p50=104.87  min=97.57  max=143.34  mean=107.88  ms
+[pipeline.l] n=15  p50=307.26  min=304.41  max=313.96  mean=308.44  ms
+[pipeline.ae] n=15  p50=290.29  min=268.38  max=340.06  mean=294.30  ms
+[pipeline.seq_total] n=15  p50=702.77  min=674.33  max=761.17  mean=710.61  ms
+[pipeline] schedule=parallel
+[concurrent.v] n=15  p50=96.87  min=89.14  max=110.58  mean=96.91  ms
+[concurrent.l] n=15  p50=310.21  min=305.95  max=366.52  mean=314.11  ms
+[concurrent.ae] n=15  p50=352.63  min=332.43  max=496.64  mean=365.04  ms
+[pipeline.concurrent_cycle] n=15  p50=352.65  min=332.45  max=496.66  mean=365.06  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 307.3 ms  (Hz=3.25)
+[pipeline] measured concurrent p50       = 352.7 ms  (Hz=2.84)
+
+=== 2. V-ANE-shipped         V=ane L=ane(shipped) AE=cpu parallel ===
+[pipeline] V=ane  L=ane  AE=cpu
+[pipeline] preloaded in 848 ms
+[pipeline.v] n=15  p50=38.12  min=37.44  max=39.66  mean=38.20  ms
+[pipeline.l] n=15  p50=314.73  min=310.11  max=322.25  mean=315.15  ms
+[pipeline.ae] n=15  p50=360.22  min=319.79  max=396.33  mean=360.22  ms
+[pipeline.seq_total] n=15  p50=709.24  min=671.58  max=749.17  mean=713.57  ms
+[pipeline] schedule=parallel
+[concurrent.v] n=15  p50=56.19  min=40.41  max=59.84  mean=55.65  ms
+[concurrent.l] n=15  p50=360.57  min=353.88  max=369.75  mean=359.86  ms
+[concurrent.ae] n=15  p50=410.96  min=390.28  max=450.01  mean=411.30  ms
+[pipeline.concurrent_cycle] n=15  p50=410.98  min=390.30  max=450.03  mean=411.32  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 360.2 ms  (Hz=2.78)
+[pipeline] measured concurrent p50       = 411.0 ms  (Hz=2.43)
+
+=== 3. V-ANE-shipped-chained V=ane L=ane(shipped) AE=cpu chained ===
+[pipeline] V=ane  L=ane  AE=cpu
+[pipeline] preloaded in 599 ms
+[pipeline.v] n=15  p50=38.03  min=37.75  max=39.57  mean=38.14  ms
+[pipeline.l] n=15  p50=315.97  min=312.18  max=326.48  mean=316.15  ms
+[pipeline.ae] n=15  p50=338.96  min=307.03  max=418.25  mean=348.48  ms
+[pipeline.seq_total] n=15  p50=690.66  min=661.62  max=772.78  mean=702.77  ms
+[pipeline] schedule=chained
+[concurrent.v] n=15  p50=39.32  min=38.33  max=41.84  mean=39.30  ms
+[concurrent.l] n=15  p50=323.61  min=315.83  max=329.25  mean=322.42  ms
+[concurrent.ae] n=15  p50=419.34  min=393.45  max=472.23  mean=422.30  ms
+[pipeline.concurrent_cycle] n=15  p50=419.36  min=393.46  max=472.24  mean=422.32  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 339.0 ms  (Hz=2.95)
+[pipeline] measured concurrent p50       = 419.4 ms  (Hz=2.38)
+
+=== 4. TP-parallel           V=ane L=tp(191) AE=cpu parallel ===
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 10190 ms
+[pipeline.v] n=15  p50=39.64  min=38.16  max=41.89  mean=39.60  ms
+[pipeline.l] n=15  p50=218.00  min=215.55  max=226.79  mean=219.50  ms
+[pipeline.ae] n=15  p50=310.81  min=302.85  max=399.41  mean=319.90  ms
+[pipeline.seq_total] n=15  p50=571.95  min=559.19  max=667.06  mean=579.00  ms
+[pipeline] schedule=parallel
+[concurrent.v] n=15  p50=42.19  min=41.16  max=45.54  mean=42.33  ms
+[concurrent.l] n=15  p50=276.28  min=269.00  max=290.20  mean=276.42  ms
+[concurrent.ae] n=15  p50=449.07  min=413.08  max=492.81  mean=448.29  ms
+[pipeline.concurrent_cycle] n=15  p50=449.08  min=413.10  max=492.84  mean=448.31  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 310.8 ms  (Hz=3.22)
+[pipeline] measured concurrent p50       = 449.1 ms  (Hz=2.23)
+
+=== 5. TP-chained            V=ane L=tp(191) AE=cpu chained ===
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 6639 ms
+[pipeline.v] n=15  p50=39.46  min=38.10  max=40.56  mean=39.24  ms
+[pipeline.l] n=15  p50=222.36  min=216.69  max=232.77  mean=222.85  ms
+[pipeline.ae] n=15  p50=335.33  min=316.61  max=379.07  mean=335.80  ms
+[pipeline.seq_total] n=15  p50=598.10  min=573.85  max=638.81  mean=597.89  ms
+[pipeline] schedule=chained
+[concurrent.v] n=15  p50=40.24  min=39.21  max=42.34  mean=40.51  ms
+[concurrent.l] n=15  p50=242.42  min=235.10  max=266.24  mean=245.81  ms
+[concurrent.ae] n=15  p50=474.53  min=434.12  max=521.66  mean=480.42  ms
+[pipeline.concurrent_cycle] n=15  p50=474.57  min=434.16  max=521.68  mean=480.44  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 335.3 ms  (Hz=2.98)
+[pipeline] measured concurrent p50       = 474.6 ms  (Hz=2.11)
+
+=== 6. TP-chained-small      V=ane L=tp(260) AE=cpu chained ===
+2026-04-21 22:07:49.924 pi0_cli[37246:28322339] Error: resources.bin missing at file:///Users/lujialin/Library/Caches/pi0_cli/com.apple.e5rt.e5bundlecache/24G90/2FEF962C3498696A5B61667B7F78526D384890096831C4CC5C5059E6F5081C46/BBCD0919C5F120F082B640BC1748B7CCBE6B2DC6BE606930848EFF7A4613B002.bundle/H16G.bundle/main/main_mps_graph/main_mps_graph.mpsgraphpackage/resources.bin
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=260 nGpu=44
+[pipeline] preloaded in 10939 ms
+[pipeline.v] n=15  p50=38.37  min=37.53  max=39.62  mean=38.39  ms
+[pipeline.l] n=15  p50=284.04  min=278.37  max=295.94  mean=284.92  ms
+[pipeline.ae] n=15  p50=336.53  min=320.09  max=387.21  mean=343.47  ms
+[pipeline.seq_total] n=15  p50=662.18  min=645.55  max=712.07  mean=666.78  ms
+[pipeline] schedule=chained
+[concurrent.v] n=15  p50=40.29  min=39.63  max=42.71  mean=40.52  ms
+[concurrent.l] n=15  p50=295.25  min=288.24  max=306.61  mean=296.61  ms
+[concurrent.ae] n=15  p50=504.19  min=449.88  max=535.18  mean=502.90  ms
+[pipeline.concurrent_cycle] n=15  p50=504.21  min=449.93  max=535.19  mean=502.93  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 336.5 ms  (Hz=2.97)
+[pipeline] measured concurrent p50       = 504.2 ms  (Hz=1.98)
+
+=== 7. TP-chained-noAE       V=ane L=tp(191) no AE chained ===
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 8364 ms
+[pipeline.v] n=15  p50=39.36  min=38.03  max=40.72  mean=39.29  ms
+[pipeline.l] n=15  p50=224.38  min=217.27  max=230.68  mean=223.90  ms
+[pipeline.ae] n=15  p50=380.66  min=330.59  max=408.87  mean=374.02  ms
+[pipeline.seq_total] n=15  p50=640.37  min=589.29  max=674.57  mean=637.21  ms
+[pipeline] schedule=chained
+[concurrent.v] n=15  p50=41.80  min=39.07  max=68.90  mean=43.46  ms
+[concurrent.l] n=15  p50=237.32  min=219.91  max=296.17  mean=245.24  ms
+[concurrent.ae] n=15  p50=0.00  min=0.00  max=0.00  mean=0.00  ms
+[pipeline.concurrent_cycle] n=15  p50=284.04  min=259.06  max=338.00  mean=288.73  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 380.7 ms  (Hz=2.63)
+[pipeline] measured concurrent p50       = 284.0 ms  (Hz=3.52)
+
+=== 8. shipped-chained-noAE  V=ane L=ane(shipped) no AE chained (control) ===
+[pipeline] V=ane  L=ane  AE=cpu
+[pipeline] preloaded in 1670 ms
+[pipeline.v] n=15  p50=38.01  min=37.60  max=38.64  mean=38.05  ms
+[pipeline.l] n=15  p50=312.11  min=309.01  max=321.11  mean=313.11  ms
+[pipeline.ae] n=15  p50=328.37  min=312.03  max=399.37  mean=332.97  ms
+[pipeline.seq_total] n=15  p50=682.12  min=663.63  max=754.31  mean=684.14  ms
+[pipeline] schedule=chained
+[concurrent.v] n=15  p50=37.94  min=37.23  max=40.30  mean=38.34  ms
+[concurrent.l] n=15  p50=316.21  min=308.20  max=324.75  mean=316.36  ms
+[concurrent.ae] n=15  p50=0.00  min=0.00  max=0.00  mean=0.00  ms
+[pipeline.concurrent_cycle] n=15  p50=356.53  min=345.48  max=362.50  mean=354.72  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 328.4 ms  (Hz=3.05)
+[pipeline] measured concurrent p50       = 356.5 ms  (Hz=2.80)
+

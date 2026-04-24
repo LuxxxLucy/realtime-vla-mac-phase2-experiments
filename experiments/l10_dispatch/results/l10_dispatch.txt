@@ -1,0 +1,51 @@
+# L10 direct-ANE dispatch probe (maderix runtime)  —  Probe 7 Phase 2
+# host: Darwin 24.6.0 (macOS 15.6.1)  on base M4 Air
+# runtime: third_party/ane_runtime/ane_runtime.h  (maderix/ANE @ d91c9845c078, MIT, 165 LOC)
+# MIL gen: ane_mil_gen.h mil_gen_conv + mil_build_weight_blob
+# QoS = 21 (NSQualityOfServiceUserInteractive)
+# single evaluateWithQoS: call per iter; weights baked via BLOBFILE;
+# inputs held in IOSurface, reused across iters.
+
+## Shape A — L q_proj / o_proj  (conv1x1  in=2048  out=2048  spatial=304)
+  compute estimate: 2.55 GFLOP → 510-850 us @ 3-5 TFLOPS
+  p50 = 513.00 us   p90 = 618.00 us   p99 = 734.00 us
+  min = 479.00 us   max = 1155.00 us  mean = 536.30 us
+  sum|y| = 149800.54  (622581 of 622592 elements nonzero — kernel works)
+  Interpretation: latency is dominated by compute, not dispatch. Can't
+  isolate dispatch tax from a shape this large.
+
+## Shape B — L k_proj / v_proj  (conv1x1  in=2048  out=256  spatial=304)
+  compute estimate: 0.319 GFLOP → 64-106 us @ 3-5 TFLOPS
+  p50 = 107.00 us   p90 = 132.00 us   p99 = 152.00 us
+  min =  91.00 us   max = 204.00 us   mean = 112.57 us
+  sum|y| = 18735.85   (77822 of 77824 elements nonzero)
+  Interpretation: p50 ≈ compute floor → dispatch tax ≈ 0-40 us.
+  Vs CoreML's 200-400 us per-call Espresso/e5rt tax, this is a clear
+  reduction. GATE PASSED (p50 ≤ 120 us).
+
+## Shapes with spatial = 1 (64x64, 256x1024)
+  ANE returns "ANEProgramProcessRequestDirect status=0x2, statusType=0x9
+  Program Inference error" on warmup. ANE's conv tiler refuses
+  degenerate spatial inputs. Not a blocker — real L/AE shapes are
+  spatial=304 (L) or 51 (AE), both work.
+
+## Implication for L port (cycle-time back-of-envelope)
+
+L has 18 blocks × 7 projections per block = 126 projection calls per
+frame. If each call saves ~200 us of CoreML dispatch tax:
+  126 × 200 us = 25.2 ms savings on L-ANE
+Current L-ANE standalone = 304.7 ms → post-L10 estimate ≈ 280 ms
+Concurrent cycle drops from 300 ms to ~275 ms: 3.15 Hz → ~3.3 Hz.
+
+## Verdict
+
+  GO on L10 port, but with expectation-management: direct-ANE dispatch
+  is real (confirmed) but worth ~25 ms on L-ANE, not the 50+ ms that a
+  naive reading of "200-400 us CoreML tax × 126 calls = 50 ms" suggests,
+  because CoreML amortises some of the tax and we cannot eliminate
+  every µs by going direct.
+
+  Next step if we commit: restructure L's 18 l_kv_blk*.mlpackage calls
+  into a single ANE program with 18 chained blocks (the 127-deep async
+  queue mentioned in L10's original spec). That amortises the dispatch
+  boundary to 1 call per frame instead of 126.

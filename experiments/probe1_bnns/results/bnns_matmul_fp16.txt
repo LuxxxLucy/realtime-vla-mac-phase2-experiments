@@ -1,0 +1,20 @@
+# BNNSMatMul fp16  M=51  K=1152  N=6912  (A=114.8KB  B=15.2MB  C=688.5KB)
+# workspace = 663936 bytes   warmup=5  iters=20
+# p50 = 0.912 ms   min = 0.833 ms   mean = 0.979 ms   max = 2.331 ms
+# throughput (p50) = 890.56 GFLOP/s  (2*M*N*K = 0.812 GFLOP per call)
+# sanity: sum(C) = 28.61   NaN count = 0
+# VERDICT: MARGINAL — between 500 GFLOP/s and 1.5 TFLOPS (re-assess L2)
+---
+# BNNSMatMul fp16  M=1024  K=1024  N=1024  (A=2048.0KB  B=2.0MB  C=2048.0KB)
+# workspace = 65920 bytes   warmup=5  iters=20
+# p50 = 1.139 ms   min = 1.119 ms   mean = 1.138 ms   max = 1.177 ms
+# throughput (p50) = 1885.41 GFLOP/s  (2*M*N*K = 2.147 GFLOP per call)
+# sanity: sum(C) = 137.4   NaN count = 0
+# VERDICT: PASS — clears 1.5 TFLOPS gate (L2 plausible)
+---
+# BNNSMatMul fp16  M=2048  K=2048  N=2048  (A=8192.0KB  B=8.0MB  C=8192.0KB)
+# workspace = 5243264 bytes   warmup=5  iters=10
+# p50 = 9.780 ms   min = 9.671 ms   mean = 9.782 ms   max = 9.901 ms
+# throughput (p50) = 1756.63 GFLOP/s  (2*M*N*K = 17.180 GFLOP per call)
+# sanity: sum(C) = 351.4   NaN count = 0
+# VERDICT: PASS — clears 1.5 TFLOPS gate (L2 plausible)

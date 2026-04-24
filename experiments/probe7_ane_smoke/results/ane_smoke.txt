@@ -1,0 +1,36 @@
+# Probe 7 — ANE direct dispatch class-resolution smoke test
+# macOS build: 15.6.1
+24G90
+
+## 1. Framework dlopen
+  [PASS] dlopen AppleNeuralEngine.framework                 handle non-null
+
+## 2. Private class resolution (NSClassFromString)
+  [PASS] _ANEInMemoryModelDescriptor                        resolved
+  [PASS] _ANEInMemoryModel                                  resolved
+  [PASS] _ANEModel                                          resolved
+  [PASS] _ANEIOSurfaceObject                                resolved
+  [PASS] _ANERequest                                        resolved
+  [PASS] _ANEClient                                         resolved
+  [PASS] _ANESharedSignalEvent                              resolved
+  [PASS] _ANESharedWaitEvent                                resolved
+  [PASS] _ANEChainingRequest                                resolved
+
+## 3. Critical selectors
+  [PASS] _ANEInMemoryModelDescriptor +modelWithMILText:weights:optionsPlist: responds
+  [PASS] _ANEInMemoryModel +inMemoryModelWithDescriptor:    responds
+  [PASS] _ANEClient +sharedConnection                       responds
+  [PASS] _ANEIOSurfaceObject +objectWithIOSurface:          responds
+  [PASS] _ANEInMemoryModel -compileWithQoS:options:error:   responds
+  [PASS] _ANEInMemoryModel -loadWithQoS:options:error:      responds
+  [PASS] _ANEInMemoryModel -evaluateWithQoS:options:request:error: responds
+  [FAIL] _ANEInMemoryModel -unloadWithQoS:options:error:    missing selector
+  [FAIL] _ANEInMemoryModel -unloadWithQoS:options:          missing selector
+  [PASS] _ANEInMemoryModel -unloadWithQoS:error:            responds
+  [PASS] _ANERequest +requestWithInputs:inputIndices:outputs:outputIndices:weightsBuffer:perfStats:procedureIndex: responds
+
+## Verdict
+  PASS: 19   FAIL: 2   (up to 2 failures are cosmetic unload* variants)
+  GO — Phase-2 port is unblocked on this host. Next step:
+       port maderix ane_runtime.h (~165 LOC), hand-assemble a
+       (256x1152)->(1152x6912) fp16 MIL program, measure p50/p99.

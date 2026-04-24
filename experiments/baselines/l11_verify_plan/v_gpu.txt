@@ -1,0 +1,5 @@
+stage=v  compute-units=gpu  want=gpu  packages=1
+package                                total    ane    gpu    cpu    nil  other
+v_ane.mlpackage                         1508      0    627      0    881      0
+TOTAL                                   1508      0    627      0    881      0
+[verify-plan] 100.00% of compute-bearing ops prefer gpu (627 of 627; 881 nil-usage ops excluded) — OK

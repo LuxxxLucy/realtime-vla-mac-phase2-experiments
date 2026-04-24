@@ -1,0 +1,24 @@
+stage=ae  compute-units=gpu  want=gpu  packages=20
+package                                total    ane    gpu    cpu    nil  other
+ae_ane_blk00.mlpackage                   128      0     60      0     68      0
+ae_ane_blk01.mlpackage                   128      0     60      0     68      0
+ae_ane_blk02.mlpackage                   128      0     60      0     68      0
+ae_ane_blk03.mlpackage                   128      0     60      0     68      0
+ae_ane_blk04.mlpackage                   128      0     60      0     68      0
+ae_ane_blk05.mlpackage                   128      0     60      0     68      0
+ae_ane_blk06.mlpackage                   128      0     60      0     68      0
+ae_ane_blk07.mlpackage                   128      0     60      0     68      0
+ae_ane_blk08.mlpackage                   128      0     60      0     68      0
+ae_ane_blk09.mlpackage                   128      0     60      0     68      0
+ae_ane_blk10.mlpackage                   128      0     60      0     68      0
+ae_ane_blk11.mlpackage                   128      0     60      0     68      0
+ae_ane_blk12.mlpackage                   128      0     60      0     68      0
+ae_ane_blk13.mlpackage                   128      0     60      0     68      0
+ae_ane_blk14.mlpackage                   128      0     60      0     68      0
+ae_ane_blk15.mlpackage                   128      0     60      0     68      0
+ae_ane_blk16.mlpackage                   128      0     60      0     68      0
+ae_ane_blk17.mlpackage                   128      0     60      0     68      0
+ae_ane_embed_suffix.mlpackage             34      0     15      0     19      0
+ae_ane_out.mlpackage                      21      0      7      0     14      0
+TOTAL                                   2359      0   1102      0   1257      0
+[verify-plan] 100.00% of compute-bearing ops prefer gpu (1102 of 1102; 1257 nil-usage ops excluded) — OK

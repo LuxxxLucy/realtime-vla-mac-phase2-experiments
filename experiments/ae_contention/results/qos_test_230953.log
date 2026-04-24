@@ -1,0 +1,71 @@
+=== QoS USER_INTERACTIVE test ===
+=== machine: 23:09  up 1 day, 22:11, 2 users, load averages: 1.87 2.52 2.84 ===
+
+[23:09:53] 5-min initial cool
+=== [23:14:53] A. phase-1 baseline V=gpu L=ane AE=cpu parallel ===
+[pipeline] V=gpu  L=ane  AE=cpu
+[pipeline] preloaded in 2521 ms
+[pipeline.v] n=20  p50=98.59  min=92.27  max=105.61  mean=98.17  ms
+[pipeline.l] n=20  p50=304.22  min=300.55  max=306.60  mean=303.68  ms
+[pipeline.ae] n=20  p50=292.70  min=265.76  max=320.20  mean=292.15  ms
+[pipeline.seq_total] n=20  p50=695.33  min=665.81  max=725.44  mean=694.01  ms
+[pipeline] schedule=parallel
+[concurrent.v] n=20  p50=91.64  min=85.60  max=119.09  mean=94.53  ms
+[concurrent.l] n=20  p50=305.11  min=300.31  max=308.54  mean=304.52  ms
+[concurrent.ae] n=20  p50=332.69  min=317.38  max=353.91  mean=330.32  ms
+[pipeline.concurrent_cycle] n=20  p50=332.71  min=317.40  max=353.94  mean=330.34  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 304.2 ms  (Hz=3.29)
+[pipeline] measured concurrent p50       = 332.7 ms  (Hz=3.01)
+
+[23:15:20] 3-min cool
+=== [23:18:20] B. TP-chained V=ane L=tp(191) AE=cpu chained ===
+[pipeline] V=ane  L=tp  AE=cpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 7821 ms
+[pipeline.v] n=20  p50=40.50  min=36.82  max=42.32  mean=40.23  ms
+[pipeline.l] n=20  p50=208.81  min=202.14  max=216.05  mean=208.77  ms
+[pipeline.ae] n=20  p50=258.32  min=247.92  max=267.74  mean=259.11  ms
+[pipeline.seq_total] n=20  p50=507.24  min=496.31  max=523.66  mean=508.12  ms
+[pipeline] schedule=chained
+[concurrent.v] n=20  p50=36.99  min=36.52  max=37.61  mean=36.98  ms
+[concurrent.l] n=20  p50=287.64  min=248.63  max=331.88  mean=290.49  ms
+[concurrent.ae] n=20  p50=309.42  min=282.89  max=330.10  mean=307.09  ms
+[pipeline.concurrent_cycle] n=20  p50=326.62  min=309.44  max=368.48  mean=332.55  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 258.3 ms  (Hz=3.87)
+[pipeline] measured concurrent p50       = 326.6 ms  (Hz=3.06)
+
+[23:18:50] 3-min cool
+=== [23:21:50] C. V=ane L=ane AE=gpu parallel ===
+[pipeline] V=ane  L=ane  AE=gpu
+[pipeline] preloaded in 2508 ms
+[pipeline.v] n=20  p50=37.06  min=36.34  max=46.03  mean=38.61  ms
+[pipeline.l] n=20  p50=304.37  min=300.61  max=306.20  mean=303.87  ms
+[pipeline.ae] n=20  p50=312.63  min=297.00  max=1015.76  mean=399.48  ms
+[pipeline.seq_total] n=20  p50=656.58  min=639.86  max=1366.03  mean=741.96  ms
+[pipeline] schedule=parallel
+[concurrent.v] n=20  p50=54.31  min=43.55  max=60.91  mean=55.37  ms
+[concurrent.l] n=20  p50=346.55  min=341.55  max=356.72  mean=347.95  ms
+[concurrent.ae] n=20  p50=379.37  min=295.50  max=844.57  mean=480.76  ms
+[pipeline.concurrent_cycle] n=20  p50=379.41  min=341.58  max=844.61  mean=493.98  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 312.6 ms  (Hz=3.20)
+[pipeline] measured concurrent p50       = 379.4 ms  (Hz=2.64)
+
+[23:22:22] 3-min cool
+=== [23:25:22] D. V=ane L=tp(191) AE=gpu chained ===
+[pipeline] V=ane  L=tp  AE=gpu
+[pipeline] TP split: nAne=191 nGpu=113
+[pipeline] preloaded in 8560 ms
+[pipeline.v] n=20  p50=37.23  min=36.35  max=44.20  mean=38.84  ms
+[pipeline.l] n=20  p50=207.50  min=196.27  max=391.96  mean=232.75  ms
+[pipeline.ae] n=20  p50=316.88  min=290.02  max=795.38  mean=369.62  ms
+[pipeline.seq_total] n=20  p50=577.60  min=534.11  max=1080.13  mean=641.20  ms
+[pipeline] schedule=chained
+[concurrent.v] n=20  p50=38.05  min=37.17  max=43.21  mean=39.59  ms
+[concurrent.l] n=20  p50=204.74  min=194.59  max=219.30  mean=206.07  ms
+[concurrent.ae] n=20  p50=521.35  min=424.14  max=581.94  mean=496.13  ms
+[pipeline.concurrent_cycle] n=20  p50=521.39  min=424.15  max=582.01  mean=496.16  ms
+[pipeline] theoretical steady-state ceiling = max(V,L,AE) = 316.9 ms  (Hz=3.16)
+[pipeline] measured concurrent p50       = 521.4 ms  (Hz=1.92)
+
+[23:25:58] 3-min cool
+[23:28:58] DONE

@@ -1,0 +1,6 @@
+combo	schedule	v	l	ae	conc_v	conc_l	conc_ae	cycle_p50	ss_cycle_p50	Hz_ss	note
+A_plain	async	39.46	242.76	253.89	38.21	271.96	329.72	331.37	331.62	3.02	plain async
+A_lanchor	async	39.62	241.50	255.42	41.57	296.14	330.66	330.66	331.40	3.02	L-anchor stagger
+A_aeanchor	async	40.17	241.50	250.79	36.61	240.06	327.23	334.52	340.05	2.94	AE-anchor with measured overrides
+B_plain	async	39.45	299.86	284.72	52.58	299.43	321.71	326.55	328.90	3.04	V-ANE + L-ANE no TP
+C_plain	async	97.04	300.05	281.54	85.78	300.38	330.77	330.77	333.12	3.00	V-GPU + L-ANE phase-1 baseline

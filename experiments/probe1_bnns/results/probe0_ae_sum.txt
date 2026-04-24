@@ -1,0 +1,24 @@
+# Probe 0 — sum of BNNSMatMul at AE shapes (fp16, row-major).
+# iters per shape: 20; p50 reported over iters; each iter = count calls.
+
+# shape                        M     K     N  count  p50(ms)   per-call(ms)  GFLOP/s
+# up                          51  1024  4096    180   63.135     0.3507    1219.7
+# gate                        51  1024  4096    180   63.614     0.3534    1210.5
+# down                        51  4096  1024    180   62.987     0.3499    1222.6
+# q_proj                      51  1024  1024    180   14.510     0.0806    1326.8
+# o_proj                      51  1024  1024    180   14.529     0.0807    1325.1
+
+# SUM of per-AE cost across {up, gate, down, q, o}: 218.77 ms
+# AE current standalone (CoreML .cpuOnly): 253 ms
+# Estimated CoreML overhead: 34.23 ms
+
+# Fused variants (same total FLOPs as unfused pair):
+# up_gate_fused_N8192         51  1024  8192    180  150.533  (vs unfused up+gate = 126.47 ms)
+# qkvo_fused_N4096            51  1024  4096    180   62.919  (vs unfused q+o = 2x q_proj)
+
+# M=918 batched variants (bounds dispatch-amortization headroom):
+# up_M918                    918  1024  4096     10   43.093  (vs 180x M=51 up = 63.93 ms)
+# down_M918                  918  4096  1024     10   43.088  (vs 180x M=51 down = 63.50 ms)
+
+# VERDICT:
+#   PASS — 34.2 ms CoreML overhead, direct-BNNS AE runner could land 15-20 ms win.
